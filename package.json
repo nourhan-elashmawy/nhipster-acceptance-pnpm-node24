@@ -1,0 +1,78 @@
+{
+  "name": "nhipster-acceptance-pnpm-node-24",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Description for nhipsterAcceptancePnpmNode24",
+  "license": "UNLICENSED",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "app:up": "docker compose -f docker/app.yml up --wait",
+    "build": "pnpm --filter ./server run build && pnpm --filter ./client run build",
+    "build:app": "pnpm run build",
+    "build:client": "pnpm --filter ./client run build",
+    "build:server": "pnpm --filter ./server run build",
+    "ci:e2e:prepare": "pnpm run ci:e2e:prepare:docker",
+    "ci:e2e:prepare:docker": "pnpm run services:up --if-present && docker ps -a",
+    "ci:e2e:teardown": "pnpm run ci:e2e:teardown:docker --if-present",
+    "ci:e2e:teardown:docker": "docker compose -f docker/services.yml down -v && docker ps -a",
+    "ci:frontend:test": "pnpm --filter ./client run ci:frontend:test",
+    "docker:db:down": "docker compose -f docker/postgresql.yml down -v",
+    "docker:db:up": "docker compose -f docker/postgresql.yml up --wait",
+    "lint": "pnpm --filter ./server run lint && pnpm --filter ./client run lint",
+    "lint:fix": "pnpm --filter ./server run lint:fix && pnpm --filter ./client run lint:fix",
+    "prepare": "husky",
+    "prettier:check": "prettier --check \"{,src/**/,webpack/,.blueprint/**/}*.{md,json,yml,js,cjs,mjs,ts,cts,mts,html,tsx,css,scss}\"",
+    "prettier:format": "prettier --write \"{,src/**/,webpack/,.blueprint/**/}*.{md,json,yml,js,cjs,mjs,ts,cts,mts,html,tsx,css,scss}\"",
+    "services:up": "docker compose -f docker/services.yml up --wait",
+    "start": "concurrently -k -s first -n application,client -c red,green \"pnpm run start:server\" \"pnpm run start:client\"",
+    "start:client": "pnpm --filter ./client run start",
+    "start:server": "pnpm --filter ./server run start",
+    "test": "pnpm run test:server && pnpm run test:client",
+    "test:client": "pnpm --filter ./client run test",
+    "test:server": "pnpm --filter ./server run test",
+    "test:server:e2e": "pnpm --filter ./server run test:e2e",
+    "webapp:build": "pnpm --filter ./client run webapp:build"
+  },
+  "config": {
+    "default_environment": "prod"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.23.0",
+    "browser-sync-client": "3.0.4",
+    "eslint": "10.4.1",
+    "eslint-config-prettier": "10.1.8",
+    "generator-jhipster": "8.10.0",
+    "generator-jhipster-nodejs": "3.2.0",
+    "globals": "17.6.0",
+    "husky": "9.1.7",
+    "lint-staged": "15.5.0",
+    "prettier": "3.5.3",
+    "prettier-plugin-packagejson": "2.5.10",
+    "typescript-eslint": "8.61.0"
+  },
+  "packageManager": "pnpm@10.26.0",
+  "engines": {
+    "node": ">=24.0.0 <25"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@nestjs/core",
+      "bcrypt",
+      "sqlite3",
+      "unrs-resolver"
+    ],
+    "ignoredBuiltDependencies": [
+      "@scarf/scarf",
+      "core-js"
+    ]
+  },
+  "cacheDirectories": [
+    "node_modules"
+  ],
+  "overrides": {
+    "browser-sync": "3.0.3"
+  }
+}

@@ -1,0 +1,6 @@
+#!/bin/sh
+
+sleep 10
+# pnpm --filter ./server run typeorm:migration:run
+# pnpm --filter ./server run typeorm:schema:sync
+exec node /usr/node-app/server/dist/main.js

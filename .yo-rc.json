@@ -1,0 +1,34 @@
+{
+  "generator-jhipster": {
+    "applicationType": "monolith",
+    "authenticationType": "jwt",
+    "backendType": "NodeJS",
+    "baseName": "nhipsterAcceptancePnpmNode24",
+    "blueprints": [
+      {
+        "name": "generator-jhipster-nodejs",
+        "version": "3.2.0"
+      }
+    ],
+    "clientFramework": "react",
+    "clientPackageManager": "pnpm",
+    "clientTestFrameworks": [],
+    "clientTheme": "none",
+    "creationTimestamp": 1781430725048,
+    "databaseType": "sql",
+    "enableTranslation": false,
+    "entities": [],
+    "jhipsterVersion": "8.10.0",
+    "microfrontend": null,
+    "microfrontends": [],
+    "nativeLanguage": "en",
+    "nodePackageManager": "pnpm",
+    "prodDatabaseType": "postgresql",
+    "serverPort": null,
+    "testFrameworks": [],
+    "withAdminUi": false
+  },
+  "generator-jhipster-nodejs": {
+    "nodejsVersion": "3.2.0"
+  }
+}
