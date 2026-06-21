@@ -19,13 +19,13 @@ export class AuthService {
   ) {}
 
   async login(userLogin: UserLoginDTO): Promise<any> {
-    const loginUserName = userLogin.username;
+    const identifier = userLogin.identifier;
     const loginPassword = userLogin.password;
-    if (!loginUserName || !loginPassword) {
-      throw new HttpException('Username and password are required!', HttpStatus.BAD_REQUEST);
+    if (!identifier || !loginPassword) {
+      throw new HttpException('Identifier and password are required!', HttpStatus.BAD_REQUEST);
     }
 
-    const userFind = await this.userService.findByFields({ where: { login: loginUserName } });
+    const userFind = await this.userService.findOneByLoginIdentifier(identifier);
     const validPassword = !!userFind && comparePassword(loginPassword, userFind.password);
     if (!userFind || !validPassword) {
       throw new HttpException('Invalid login name or password!', HttpStatus.UNAUTHORIZED);
@@ -39,13 +39,11 @@ export class AuthService {
 
     const payload: Payload = { id: user.id, username: user.login, authorities: user.authorities };
 
-    /* eslint-disable */
     return {
       id_token: this.jwtService.sign(payload),
     };
   }
 
-  /* eslint-enable */
   async validateUser(payload: Payload): Promise<UserDTO | undefined> {
     return await this.findUserWithAuthById(payload.id);
   }
@@ -85,6 +83,12 @@ export class AuthService {
     if (userFind) {
       throw new HttpException('Email is already in use!', HttpStatus.BAD_REQUEST);
     }
+    if (newUser.mobileNumber) {
+      userFind = await this.userService.findByFields({ where: { mobileNumber: newUser.mobileNumber } });
+      if (userFind) {
+        throw new HttpException('Mobile number is already in use!', HttpStatus.BAD_REQUEST);
+      }
+    }
     newUser.authorities = ['ROLE_USER'];
     const user: UserDTO = await this.userService.save(newUser, newUser.login, true);
     return user;
@@ -99,11 +103,18 @@ export class AuthService {
     if (userFindEmail && newUserInfo.email !== userFind.email) {
       throw new HttpException('Email is already in use!', HttpStatus.BAD_REQUEST);
     }
+    if (newUserInfo.mobileNumber && newUserInfo.mobileNumber !== userFind.mobileNumber) {
+      const userFindMobile: UserDTO = await this.userService.findByFields({ where: { mobileNumber: newUserInfo.mobileNumber } });
+      if (userFindMobile) {
+        throw new HttpException('Mobile number is already in use!', HttpStatus.BAD_REQUEST);
+      }
+    }
 
     userFind.firstName = newUserInfo.firstName;
     userFind.lastName = newUserInfo.lastName;
     userFind.email = newUserInfo.email;
     userFind.langKey = newUserInfo.langKey;
+    userFind.mobileNumber = newUserInfo.mobileNumber ?? userFind.mobileNumber;
     await this.userService.save(userFind, userLogin);
     return userFind;
   }

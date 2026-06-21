@@ -11,6 +11,7 @@ export const SettingsPage = () => {
   const dispatch = useAppDispatch();
   const account = useAppSelector(state => state.authentication.account);
   const successMessage = useAppSelector(state => state.settings.successMessage);
+  const errorMessage = useAppSelector(state => state.settings.errorMessage);
 
   useEffect(() => {
     dispatch(getSession());
@@ -24,6 +25,12 @@ export const SettingsPage = () => {
       toast.success(successMessage);
     }
   }, [successMessage]);
+
+  useEffect(() => {
+    if (errorMessage) {
+      toast.error(errorMessage);
+    }
+  }, [errorMessage]);
 
   const handleValidSubmit = values => {
     dispatch(
@@ -78,6 +85,14 @@ export const SettingsPage = () => {
                 validate: v => isEmail(v) || 'Your email is invalid.',
               }}
               data-cy="email"
+            />
+            <ValidatedField
+              name="mobileNumber"
+              label="Mobile number (optional)"
+              id="mobileNumber"
+              placeholder="Your mobile number"
+              type="tel"
+              data-cy="mobileNumber"
             />
             <Button color="primary" type="submit" data-cy="submit">
               Save

@@ -5,12 +5,16 @@ import { User } from '../domain/user.entity';
 import { transformPassword } from '../security';
 import { UserDTO } from './dto/user.dto';
 import { UserMapper } from './mapper/user.mapper';
+import { LoginIdentifierService } from './login-identifier.service';
 
 const relations = { authorities: true } as const;
 
 @Injectable()
 export class UserService {
-  constructor(@InjectRepository(User) private userRepository: Repository<User>) {}
+  constructor(
+    @InjectRepository(User) private userRepository: Repository<User>,
+    private readonly loginIdentifierService: LoginIdentifierService,
+  ) {}
 
   async findById(id: number): Promise<UserDTO | undefined> {
     const result = await this.userRepository.findOneBy({ id });
@@ -20,6 +24,20 @@ export class UserService {
   async findByFields(options: FindOneOptions<UserDTO>): Promise<UserDTO | undefined> {
     const result = await this.userRepository.findOne({ ...options, relations });
     return UserMapper.fromEntityToDTO(this.flatAuthorities(result));
+  }
+
+  /**
+   * Finds a user using the configured login identifier mode (username/email/mobile).
+   * Returns undefined when no user matches or when the identifier is ambiguous
+   * (i.e. multiple users share the same identifier value across fields).
+   */
+  async findOneByLoginIdentifier(identifier: string): Promise<UserDTO | undefined> {
+    const whereConditions = this.loginIdentifierService.buildWhereConditions(identifier);
+    if (!whereConditions.length) return undefined;
+
+    const users = await this.userRepository.find({ where: whereConditions, relations });
+    if (users.length !== 1) return undefined;
+    return UserMapper.fromEntityToDTO(this.flatAuthorities(users[0]));
   }
 
   async find(options: FindManyOptions<UserDTO>): Promise<UserDTO | undefined> {

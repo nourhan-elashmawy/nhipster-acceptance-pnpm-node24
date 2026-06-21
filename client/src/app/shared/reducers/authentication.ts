@@ -32,7 +32,7 @@ export const getAccount = createAsyncThunk('authentication/get_account', async (
 });
 
 interface IAuthParams {
-  username: string;
+  identifier: string;
   password: string;
   rememberMe?: boolean;
 }
@@ -45,10 +45,10 @@ export const authenticate = createAsyncThunk(
   },
 );
 
-export const login: (username: string, password: string, rememberMe?: boolean) => AppThunk =
-  (username, password, rememberMe = false) =>
+export const login: (identifier: string, password: string, rememberMe?: boolean) => AppThunk =
+  (identifier, password, rememberMe = false) =>
   async dispatch => {
-    const result = await dispatch(authenticate({ username, password, rememberMe }));
+    const result = await dispatch(authenticate({ identifier, password, rememberMe }));
     const response = result.payload as AxiosResponse;
     const bearerToken = response?.headers?.authorization;
     if (bearerToken && bearerToken.slice(0, 7) === 'Bearer ') {

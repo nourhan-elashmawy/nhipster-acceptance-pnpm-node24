@@ -4,6 +4,7 @@ export interface IUser {
   firstName?: string;
   lastName?: string;
   email?: string;
+  mobileNumber?: string;
   activated?: boolean;
   langKey?: string;
   authorities?: any[];
@@ -20,6 +21,7 @@ export const defaultValue: Readonly<IUser> = {
   firstName: '',
   lastName: '',
   email: '',
+  mobileNumber: '',
   activated: true,
   langKey: '',
   authorities: [],

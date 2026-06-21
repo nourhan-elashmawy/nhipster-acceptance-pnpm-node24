@@ -127,6 +127,13 @@ export const UserManagementUpdate = () => {
                   validate: v => isEmail(v) || 'Your email is invalid.',
                 }}
               />
+              <ValidatedField
+                name="mobileNumber"
+                label="Mobile number (optional)"
+                placeholder="Mobile number"
+                type="tel"
+                data-cy="mobileNumber"
+              />
               <ValidatedField type="checkbox" name="activated" check value={true} disabled={!user.id} label="Activated" />
               <ValidatedField type="select" name="authorities" multiple label="Profiles">
                 {authorities.map(role => (

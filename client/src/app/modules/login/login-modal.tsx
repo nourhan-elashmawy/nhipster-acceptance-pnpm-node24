@@ -7,13 +7,38 @@ import { type FieldError, useForm } from 'react-hook-form';
 export interface ILoginModalProps {
   showModal: boolean;
   loginError: boolean;
-  handleLogin: (username: string, password: string, rememberMe: boolean) => void;
+  handleLogin: (identifier: string, password: string, rememberMe: boolean) => void;
   handleClose: () => void;
 }
 
+function getIdentifierLabel(): { label: string; placeholder: string; validationMsg: string } {
+  const mode = typeof LOGIN_IDENTIFIER_MODE !== 'undefined' ? LOGIN_IDENTIFIER_MODE : 'username_email_mobile';
+  switch (mode) {
+    case 'email':
+      return { label: 'Email', placeholder: 'Your email', validationMsg: 'Email cannot be empty!' };
+    case 'mobile':
+      return { label: 'Mobile number', placeholder: 'Your mobile number', validationMsg: 'Mobile number cannot be empty!' };
+    case 'email_mobile':
+      return {
+        label: 'Email or mobile number',
+        placeholder: 'Your email or mobile number',
+        validationMsg: 'Email or mobile number cannot be empty!',
+      };
+    case 'username':
+      return { label: 'Username', placeholder: 'Your username', validationMsg: 'Username cannot be empty!' };
+    case 'username_email_mobile':
+    default:
+      return {
+        label: 'Username, email, or mobile number',
+        placeholder: 'Your username, email, or mobile number',
+        validationMsg: 'Login identifier cannot be empty!',
+      };
+  }
+}
+
 const LoginModal = (props: ILoginModalProps) => {
-  const login = ({ username, password, rememberMe }) => {
-    props.handleLogin(username, password, rememberMe);
+  const login = ({ identifier, password, rememberMe }) => {
+    props.handleLogin(identifier, password, rememberMe);
   };
 
   const {
@@ -23,6 +48,7 @@ const LoginModal = (props: ILoginModalProps) => {
   } = useForm({ mode: 'onTouched' });
 
   const { loginError, handleClose } = props;
+  const { label, placeholder, validationMsg } = getIdentifierLabel();
 
   const handleLoginSubmit = e => {
     handleSubmit(login)(e);
@@ -45,16 +71,16 @@ const LoginModal = (props: ILoginModalProps) => {
             </Col>
             <Col md="12">
               <ValidatedField
-                name="username"
-                label="Username"
-                placeholder="Your username"
+                name="identifier"
+                label={label}
+                placeholder={placeholder}
                 required
                 autoFocus
                 data-cy="username"
-                validate={{ required: 'Username cannot be empty!' }}
+                validate={{ required: validationMsg }}
                 register={register}
-                error={errors.username as FieldError}
-                isTouched={touchedFields.username}
+                error={errors.identifier as FieldError}
+                isTouched={touchedFields.identifier}
               />
               <ValidatedField
                 name="password"

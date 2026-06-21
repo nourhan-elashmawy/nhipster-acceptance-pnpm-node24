@@ -13,7 +13,7 @@ describe('App', () => {
     'display-ribbon-on-profiles': 'dev',
   };
   const testUserLogin: UserLoginDTO = {
-    username: 'system',
+    identifier: 'system',
     password: 'system',
     rememberMe: true,
   };

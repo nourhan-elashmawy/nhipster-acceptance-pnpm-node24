@@ -38,6 +38,8 @@ export const UserManagementDetail = () => {
           <dd>{user.lastName}</dd>
           <dt>Email</dt>
           <dd>{user.email}</dd>
+          <dt>Mobile number</dt>
+          <dd>{user.mobileNumber}</dd>
           <dt>Created by</dt>
           <dd>{user.createdBy}</dd>
           <dt>Created date</dt>

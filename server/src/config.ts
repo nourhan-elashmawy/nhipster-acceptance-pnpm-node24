@@ -10,6 +10,7 @@ export class Config {
   'server.port' = '8080';
   'jhipster.clientApp.name' = 'nhipsterAcceptancePnpmNode24';
   'jhipster.registry.password' = 'admin';
+  'jhipster.security.authentication.login-identifier-mode' = 'username_email_mobile';
   'jhipster.security.authentication.jwt.base64-secret' = '';
   'jhipster.security.authentication.jwt.token-validity-in-seconds' = 86400;
   'jhipster.security.authentication.jwt.token-validity-in-seconds-for-remember-me' = 2592000;

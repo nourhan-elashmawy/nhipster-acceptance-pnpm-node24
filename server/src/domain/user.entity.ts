@@ -14,8 +14,10 @@ export class User extends BaseEntity {
   firstName?: string;
   @Column({ nullable: true })
   lastName?: string;
-  @Column()
+  @Column({ unique: true })
   email: string;
+  @Column({ unique: true, nullable: true })
+  mobileNumber?: string;
   @Column({ default: false })
   activated?: boolean;
   @Column({ default: 'en' })

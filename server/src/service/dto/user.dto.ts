@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsEmail, IsString } from 'class-validator';
+import { IsEmail, IsOptional, IsString } from 'class-validator';
 import { Exclude } from 'class-transformer';
 import { BaseDTO } from './base.dto';
 
@@ -43,6 +43,11 @@ export class UserDTO extends BaseDTO {
 
   @ApiProperty({ example: 'http://my-image-url', description: 'Image url', required: false })
   imageUrl?: string;
+
+  @ApiProperty({ example: '+1234567890', description: 'User mobile number', required: false })
+  @IsOptional()
+  @IsString()
+  mobileNumber?: string;
 
   activationKey?: string;
 
