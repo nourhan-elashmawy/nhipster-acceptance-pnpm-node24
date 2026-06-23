@@ -6,4 +6,7 @@ module.exports = {
   // If you use an API server, in `prod` mode, you will need to enable CORS
   // (see the `jhipster.cors` common JHipster property in the `application-*.yml` configurations)
   SERVER_API_URL: '',
+  // Controls which login identifier the UI presents (must match server config).
+  // Valid values: username | email | mobile | username_email_mobile | email_mobile
+  LOGIN_IDENTIFIER_MODE: process.env.LOGIN_IDENTIFIER_MODE || 'username_email_mobile',
 };

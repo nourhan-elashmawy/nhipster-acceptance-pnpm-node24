@@ -19,8 +19,8 @@ export const RegisterPage = () => {
     [],
   );
 
-  const handleValidSubmit = ({ username, email, firstPassword }) => {
-    dispatch(handleRegister({ login: username, email, password: firstPassword, langKey: 'en' }));
+  const handleValidSubmit = ({ username, email, mobileNumber, firstPassword }) => {
+    dispatch(handleRegister({ login: username, email, mobileNumber: mobileNumber || undefined, password: firstPassword, langKey: 'en' }));
   };
 
   const updatePassword = event => setPassword(event.target.value);
@@ -72,6 +72,13 @@ export const RegisterPage = () => {
                 validate: v => isEmail(v) || 'Your email is invalid.',
               }}
               data-cy="email"
+            />
+            <ValidatedField
+              name="mobileNumber"
+              label="Mobile number (optional)"
+              placeholder="Your mobile number"
+              type="tel"
+              data-cy="mobileNumber"
             />
             <ValidatedField
               name="firstPassword"

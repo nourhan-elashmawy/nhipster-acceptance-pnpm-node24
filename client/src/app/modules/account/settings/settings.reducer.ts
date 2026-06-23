@@ -19,9 +19,10 @@ export type SettingsState = Readonly<typeof initialState>;
 const apiUrl = 'api/account';
 
 export const saveAccountSettings: (account: any) => AppThunk = account => async dispatch => {
-  await dispatch(updateAccount(account));
-
-  dispatch(getSession());
+  const result = await dispatch(updateAccount(account));
+  if (updateAccount.fulfilled.match(result)) {
+    dispatch(getSession());
+  }
 };
 
 export const updateAccount = createAsyncThunk('settings/update_account', async (account: any) => axios.post<any>(apiUrl, account), {
@@ -43,10 +44,11 @@ export const SettingsSlice = createSlice({
         state.errorMessage = null;
         state.updateSuccess = false;
       })
-      .addCase(updateAccount.rejected, state => {
+      .addCase(updateAccount.rejected, (state, action) => {
         state.loading = false;
         state.updateSuccess = false;
         state.updateFailure = true;
+        state.errorMessage = action.error.message;
       })
       .addCase(updateAccount.fulfilled, state => {
         state.loading = false;

@@ -12,7 +12,7 @@ export class UserLoginDTO {
   @ApiProperty({ description: 'User remember login', required: false })
   readonly rememberMe?: boolean;
 
-  @ApiProperty({ description: 'User login name' })
+  @ApiProperty({ description: 'Login identifier (username, email, or mobile number)' })
   @IsString()
-  readonly username: string;
+  readonly identifier: string;
 }

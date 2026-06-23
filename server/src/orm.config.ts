@@ -1,6 +1,7 @@
 import { TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { SeedUsersRoles1570200490072 } from './migrations/1570200490072-SeedUsersRoles';
 import { CreateTables1570200270081 } from './migrations/1570200270081-CreateTables';
+import { AddMobileNumberAndUniqueConstraints1750000000000 } from './migrations/1750000000000-AddMobileNumberAndUniqueConstraints';
 import { User } from './domain/user.entity';
 import { Authority } from './domain/authority.entity';
 // jhipster-needle-add-entity-to-ormconfig-imports - JHipster will add code here, do not remove
@@ -36,12 +37,12 @@ function ormConfig(): TypeOrmModuleOptions {
       name: 'default',
       type: 'postgres',
       // typeorm fails to auto load driver due to workspaces resolution
-      driver: require('sqlite3'),
+      driver: require('pg'),
       database: 'nhipsterAcceptancePnpmNode24',
       host: '127.0.0.1',
       // port: ,
-      username: 'nhipsterAcceptancePnpmNode24',
-      password: '',
+      username: 'postgres',
+      password: '12345',
       logging: false,
     };
   } else {
@@ -66,6 +67,7 @@ function ormConfig(): TypeOrmModuleOptions {
     migrations: [
       CreateTables1570200270081,
       SeedUsersRoles1570200490072,
+      AddMobileNumberAndUniqueConstraints1750000000000,
       // jhipster-needle-add-migration-to-ormconfig-migrations - JHipster will add code here, do not remove
     ],
     autoLoadEntities: true,

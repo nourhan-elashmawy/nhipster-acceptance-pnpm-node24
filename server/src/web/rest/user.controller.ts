@@ -4,6 +4,8 @@ import {
   Controller,
   Delete,
   Get,
+  HttpException,
+  HttpStatus,
   Logger,
   Param,
   Post,
@@ -60,6 +62,20 @@ export class UserController {
   })
   @ApiResponse({ status: 403, description: 'Forbidden.' })
   async createUser(@Req() req: Request, @Body() userDTO: UserDTO): Promise<UserDTO> {
+    const existingLogin = await this.userService.findByFields({ where: { login: userDTO.login } });
+    if (existingLogin) {
+      throw new HttpException('Login name already used!', HttpStatus.BAD_REQUEST);
+    }
+    const existingEmail = await this.userService.findByFields({ where: { email: userDTO.email } });
+    if (existingEmail) {
+      throw new HttpException('Email is already in use!', HttpStatus.BAD_REQUEST);
+    }
+    if (userDTO.mobileNumber) {
+      const existingMobile = await this.userService.findByFields({ where: { mobileNumber: userDTO.mobileNumber } });
+      if (existingMobile) {
+        throw new HttpException('Mobile number is already in use!', HttpStatus.BAD_REQUEST);
+      }
+    }
     userDTO.password = userDTO.login;
     const created = await this.userService.save(userDTO, req.user?.login);
     HeaderUtil.addEntityCreatedHeaders(req.res, 'User', created.id);
@@ -82,6 +98,18 @@ export class UserController {
       updated = true;
     } else {
       userDTO.password = userDTO.login;
+    }
+    if (userDTO.email && userDTO.email !== userOnDb?.email) {
+      const existingEmail = await this.userService.findByFields({ where: { email: userDTO.email } });
+      if (existingEmail) {
+        throw new HttpException('Email is already in use!', HttpStatus.BAD_REQUEST);
+      }
+    }
+    if (userDTO.mobileNumber && userDTO.mobileNumber !== userOnDb?.mobileNumber) {
+      const existingMobile = await this.userService.findByFields({ where: { mobileNumber: userDTO.mobileNumber } });
+      if (existingMobile) {
+        throw new HttpException('Mobile number is already in use!', HttpStatus.BAD_REQUEST);
+      }
     }
     const createdOrUpdated = await this.userService.update(userDTO, req.user?.login);
     if (updated) {

@@ -106,7 +106,7 @@ describe('Account', () => {
 
     const successFullyLoggedInWithNewPassword = await authService
       .login({
-        username: testUserAuthenticated.login,
+        identifier: testUserAuthenticated.login,
         password: testPasswordChange.newPassword,
       })
       .then(

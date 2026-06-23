@@ -118,6 +118,7 @@ export const UserManagement = () => {
             <th className="hand" onClick={sort('email')}>
               Email <FontAwesomeIcon icon={getSortIconByFieldName('email')} />
             </th>
+            <th>Mobile</th>
             <th />
             <th>Profiles</th>
             <th className="hand" onClick={sort('createdDate')}>
@@ -142,6 +143,7 @@ export const UserManagement = () => {
               </td>
               <td>{user.login}</td>
               <td>{user.email}</td>
+              <td>{user.mobileNumber}</td>
               <td>
                 {user.activated ? (
                   <Button color="success" onClick={toggleActive(user)}>
